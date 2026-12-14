@@ -48,7 +48,7 @@ Other editable content: `src/data/` (services, home sections, navigation, compan
 - Replace the placeholders above.
 - Review and complete `src/data/legal.ts` (Privacy Policy and Terms are **drafts** with highlighted `[PLACEHOLDERS]`; have them professionally reviewed).
 - Decide whether to self-host fonts (currently loaded from Google Fonts; disclose in the Privacy Policy if kept).
-- Replace `public/favicon.svg` / the text logo (`src/components/Logo.tsx`) and `public/og-image.png` if an official brand asset exists.
+- The logo lives in `src/assets/brand/` (header, footer, hero). The browser-tab and home-screen icons (`public/favicon.ico`, `favicon-16/32.png`, `apple-touch-icon.png`, `icon-*.png`) and `public/logo.png` were generated from it. Regenerate them if the logo changes. `public/og-image.png` still uses the old mark.
 - Re-run `npm run build` after changing `siteUrl`.
 
 ## Structure

@@ -28,7 +28,7 @@ const organization = {
   url: absoluteUrl('/'),
   slogan: siteConfig.tagline,
   description: siteConfig.defaultDescription,
-  logo: absoluteUrl('/favicon.svg'),
+  logo: absoluteUrl('/logo.png'),
   ...(isPlaceholderEmail ? {} : { email: siteConfig.contact.email }),
   ...(siteConfig.contact.phones.length ? {
     telephone: siteConfig.contact.phones[0],
