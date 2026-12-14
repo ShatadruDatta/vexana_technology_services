@@ -17,7 +17,7 @@ export const pageMeta: Record<string, PageMeta> = {
   },
   '/services': {
     title: `Services | PMO, AI, Web, Mobile, Marketing & SEO | ${brand}`,
-    description: 'Explore VEXANA services: project management and PMO, learning and development, AI and generative AI, web and mobile development, digital marketing and SEO.',
+    description: 'Explore VEXANA services: project management and PMO, learning and development, AI and generative AI, web and mobile development, digital marketing, SEO and B2B research.',
   },
   '/privacy-policy': {
     title: `Privacy Policy | ${brand}`,

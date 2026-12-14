@@ -1,11 +1,12 @@
 import { m } from 'framer-motion'
+import logoMark from '@/assets/brand/vexana-logo.webp'
 
 const nodes = [
   { cx: 60, cy: 120, r: 5, c: '#00C2FF' }, { cx: 340, cy: 80, r: 4, c: '#A78BFA' },
   { cx: 370, cy: 260, r: 6, c: '#635BFF' }, { cx: 90, cy: 330, r: 4, c: '#00C2FF' }, { cx: 230, cy: 380, r: 5, c: '#A78BFA' },
 ]
 
-/** Abstract CSS/SVG technology visual: orbit rings, network nodes and the V mark. */
+/** Abstract CSS/SVG technology visual: orbit rings, network nodes and the VEXANA logo at the centre. */
 export default function HeroVisual() {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[26rem] lg:max-w-[32rem]" aria-hidden="true">
@@ -27,8 +28,7 @@ export default function HeroVisual() {
           <circle cx="210" cy="20" r="7" fill="#00C2FF" /><circle cx="210" cy="350" r="5" fill="#A78BFA" />
         </m.g>
         <rect x="150" y="150" width="120" height="120" rx="30" fill="#111A2E" stroke="url(#hv)" strokeWidth="1.5" />
-        <path d="M180 185l30 55 30-55" fill="none" stroke="url(#hv)" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M197 185l22 22" stroke="#fff" strokeWidth="7" strokeLinecap="round" opacity=".9" />
+        <image href={logoMark} x="162" y="162" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
       </svg>
     </div>
   )

@@ -1,25 +1,32 @@
 import { cn } from '@/lib/cn'
+import { siteConfig } from '@/config/siteConfig'
+import logoMark from '@/assets/brand/vexana-logo.webp'
 
-interface LogoProps { variant?: 'dark' | 'light'; className?: string; showWordmark?: boolean }
+interface LogoProps {
+  /** dark = for dark backgrounds (white text); light = for light backgrounds (dark text). */
+  variant?: 'dark' | 'light'
+  className?: string
+  /** Show the company name beside the mark. */
+  showWordmark?: boolean
+}
 
-/** Text-based VEXANA logo with a V/X geometric mark. Swap the SVG for an official asset later. */
+/**
+ * Official VEXANA logo mark with the company name.
+ * To update the mark, replace src/assets/brand/vexana-logo.webp (source: vexana-logo-source.png).
+ */
 export default function Logo({ variant = 'dark', className, showWordmark = true }: LogoProps) {
-  const id = `vx-${variant}`
+  const [primary, secondary] = siteConfig.logoLines
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)} aria-label="VEXANA">
-      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-        <defs>
-          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#635BFF" />
-            <stop offset="1" stopColor="#00C2FF" />
-          </linearGradient>
-        </defs>
-        <path d="M5 6l11 20L27 6" fill="none" stroke={`url(#${id})`} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M11 6l10 10" stroke={variant === 'dark' ? '#fff' : '#172033'} strokeWidth="3" strokeLinecap="round" opacity=".9" />
-      </svg>
+    <span className={cn('inline-flex items-center gap-2.5 sm:gap-3', className)}>
+      <img src={logoMark} alt="" width={213} height={160} decoding="async" className="h-10 w-auto shrink-0 lg:h-11" />
       {showWordmark && (
-        <span className={cn('font-display text-xl font-extrabold tracking-[0.18em]', variant === 'dark' ? 'text-white' : 'text-ink')}>
-          VEXANA
+        <span className="flex flex-col leading-tight">
+          <span className={cn('font-display text-[0.95rem] font-bold tracking-wide sm:text-base', variant === 'dark' ? 'text-white' : 'text-ink')}>
+            {primary}
+          </span>
+          <span className={cn('font-display text-[0.72rem] font-medium tracking-wide sm:text-[0.8rem]', variant === 'dark' ? 'text-muted' : 'text-muted-dark')}>
+            {secondary}
+          </span>
         </span>
       )}
     </span>

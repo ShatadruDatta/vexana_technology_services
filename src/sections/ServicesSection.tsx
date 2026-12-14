@@ -5,6 +5,9 @@ import Button from '@/components/Button'
 import { services } from '@/data/services'
 import { cn } from '@/lib/cn'
 
+const fullRowCount = Math.floor(services.length / 4) * 4
+const lastRowSpan = ['', 'xl:col-span-12', 'xl:col-span-6', 'xl:col-span-4'][services.length - fullRowCount]
+
 export default function ServicesSection() {
   return (
     <section id="services" aria-labelledby="services-title" className="section-y bg-navy-950">
@@ -13,8 +16,8 @@ export default function ServicesSection() {
           description="From strategic project execution to next-generation AI solutions, we provide integrated technology and consulting services that help businesses move forward." />
         <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-12">
           {services.map((s, i) => (
-            <Reveal key={s.id} delay={(i % 4) * 0.07} className={cn('md:last:col-span-2 xl:last:col-span-4', i < 4 ? 'xl:col-span-3' : 'xl:col-span-4')}>
-              <ServiceCard service={s} maxCapabilities={i < 4 ? 3 : 4} />
+            <Reveal key={s.id} delay={(i % 4) * 0.07} className={cn(services.length % 2 === 1 && 'md:last:col-span-2', i < fullRowCount ? 'xl:col-span-3' : lastRowSpan)}>
+              <ServiceCard service={s} maxCapabilities={i < fullRowCount ? 3 : 4} />
             </Reveal>
           ))}
         </div>

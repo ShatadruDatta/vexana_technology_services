@@ -66,7 +66,7 @@ export default function About() {
       <section aria-labelledby="overview-title" className="section-y bg-mist text-ink">
         <div className="container-x">
           <SectionHeading id="overview-title" tone="light" eyebrow="Service Overview" title="What We Offer"
-            description="An integrated portfolio spanning project delivery, artificial intelligence, software, learning and growth." />
+            description="An integrated portfolio spanning project delivery, artificial intelligence, software, learning, growth and B2B research." />
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map(({ id, title, icon: Icon }) => (
               <li key={id}>

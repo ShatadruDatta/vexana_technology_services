@@ -36,8 +36,8 @@ Edit **`src/config/siteConfig.ts`**:
 | Field | Status |
 | --- | --- |
 | `siteUrl` | Placeholder `https://www.example.com`. Set the official domain (used for canonicals, sitemap, robots, social tags) |
-| `contact.email` | Placeholder `hello@example.com`. Contact form (mailto) and footer use it |
-| `contact.phone`, `contact.address` | Empty (hidden until set) |
+| `contact.email` | Set (`info@vexanatechnologies.com`). Contact form (mailto), contact section and footer use it |
+| `contact.phones`, `contact.address`, `contact.postalAddress` | Set. Shown in the contact section and footer, and used in structured data |
 | `contact.formEndpoint` | Optional. Set a Formspree-style URL to send form submissions instead of opening the visitor's email app |
 | `social.*` | Empty (links appear only when set) |
 

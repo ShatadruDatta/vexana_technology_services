@@ -3,6 +3,9 @@ import { siteConfig } from '@/config/siteConfig'
 export interface ContactValues { name: string; email: string; company: string; service: string; subject: string; message: string }
 export type ContactErrors = Partial<Record<keyof ContactValues, string>>
 
+/** tel: link for a displayed number such as "+91-6290970530". */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
+
 export const emptyContact: ContactValues = { name: '', email: '', company: '', service: '', subject: '', message: '' }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/

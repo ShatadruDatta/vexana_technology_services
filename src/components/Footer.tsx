@@ -5,6 +5,7 @@ import { siteConfig } from '@/config/siteConfig'
 import { company } from '@/data/company'
 import { legalLinks, navItems } from '@/data/navigation'
 import { services } from '@/data/services'
+import { telHref } from '@/lib/contact'
 
 const socials = [
   ['LinkedIn', siteConfig.social.linkedin],
@@ -17,12 +18,12 @@ const heading = 'font-display text-sm font-semibold uppercase tracking-wider tex
 const linkCls = 'inline-block py-1.5 text-sm text-muted transition-colors hover:text-white'
 
 export default function Footer() {
-  const { email, phone, address } = siteConfig.contact
+  const { email, phones, address } = siteConfig.contact
   return (
     <footer className="border-t border-white/10 bg-navy-900">
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:py-16">
         <div>
-          <Logo />
+          <Logo showWordmark={false} />
           <p className="mt-4 font-display text-sm font-semibold text-white">{siteConfig.legalName}</p>
           <p className="mt-2 max-w-xs text-sm text-muted">{company.footerBlurb}</p>
           {socials.length > 0 && (
@@ -52,7 +53,7 @@ export default function Footer() {
           <h2 className={heading}>Contact</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted">
             <li className="flex gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" /><span><span className="block text-xs uppercase tracking-wider text-muted/70">Business Email</span><a className="inline-block break-all py-1 hover:text-white" href={`mailto:${email}`}>{email}</a></span></li>
-            <li className="flex gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" /><span><span className="block text-xs uppercase tracking-wider text-muted/70">Phone</span>{phone ? <a className="hover:text-white" href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</a> : <span className="italic">[ADD BUSINESS PHONE]</span>}</span></li>
+            <li className="flex gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" /><span><span className="block text-xs uppercase tracking-wider text-muted/70">Phone</span>{phones.length ? phones.map((p) => <a key={p} className="block py-1 hover:text-white" href={telHref(p)}>{p}</a>) : <span className="italic">[ADD BUSINESS PHONE]</span>}</span></li>
             <li className="flex gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" /><span><span className="block text-xs uppercase tracking-wider text-muted/70">Address</span>{address ? address : <span className="italic">[ADD BUSINESS ADDRESS]</span>}</span></li>
           </ul>
         </div>

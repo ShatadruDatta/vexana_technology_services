@@ -30,7 +30,11 @@ const organization = {
   description: siteConfig.defaultDescription,
   logo: absoluteUrl('/favicon.svg'),
   ...(isPlaceholderEmail ? {} : { email: siteConfig.contact.email }),
-  ...(siteConfig.contact.phone ? { telephone: siteConfig.contact.phone } : {}),
+  ...(siteConfig.contact.phones.length ? {
+    telephone: siteConfig.contact.phones[0],
+    contactPoint: siteConfig.contact.phones.map((telephone) => ({ '@type': 'ContactPoint', telephone, contactType: 'customer service' })),
+  } : {}),
+  ...(siteConfig.contact.address ? { address: { '@type': 'PostalAddress', ...siteConfig.contact.postalAddress } } : {}),
   ...(sameAs.length ? { sameAs } : {}),
 }
 

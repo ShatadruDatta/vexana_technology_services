@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, BrainCircuit, GraduationCap, Megaphone, MonitorSmartphone, SearchCheck, Smartphone, type LucideIcon } from 'lucide-react'
+import { BriefcaseBusiness, BrainCircuit, GraduationCap, Megaphone, MonitorSmartphone, SearchCheck, Smartphone, Telescope, type LucideIcon } from 'lucide-react'
 
 export interface Service {
   id: string
@@ -54,6 +54,12 @@ export const services: Service[] = [
     title: 'Search Engine Optimization',
     description: 'Improve online visibility, strengthen organic search performance, and help potential customers discover your business.',
     capabilities: ['Technical SEO', 'On-Page SEO', 'Off-Page SEO', 'Keyword Research', 'SEO Content Optimization', 'Website SEO Audits', 'Search Performance Monitoring'],
+  },
+  {
+    id: 'research', shortName: 'B2B Research', formLabel: 'Research (B2B)', icon: Telescope,
+    title: 'B2B Research & Business Intelligence',
+    description: 'Make informed business decisions with structured research on prospects, markets, competitors, partners, and industries.',
+    capabilities: ['B2B Lead & Prospect Research', 'Market Research & Opportunity Analysis', 'Competitor Research & Analysis', 'Company & Industry Intelligence', 'B2B Partnership & Vendor Research', 'Digital & Online Research', 'Custom Business Research & Data Intelligence'],
   },
 ]
 

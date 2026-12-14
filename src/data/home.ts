@@ -11,7 +11,7 @@ export const pillars: IconItem[] = [
 export const whyChoose: IconItem[] = [
   { title: 'Business-Focused Approach', text: 'Every engagement starts from your objectives, not from a technology preference.', icon: Target },
   { title: 'Innovation-Driven Solutions', text: 'We explore modern tools and methods, including AI, to solve problems in better ways.', icon: Lightbulb },
-  { title: 'Integrated Service Portfolio', text: 'Project management, AI, software, learning and marketing under one roof.', icon: Blocks },
+  { title: 'Integrated Service Portfolio', text: 'Project management, AI, software, learning, marketing and research under one roof.', icon: Blocks },
   { title: 'Quality and Reliability', text: 'Structured processes and careful delivery so you can depend on the outcome.', icon: ShieldCheck },
   { title: 'Customer-Centric Mindset', text: 'We listen first, communicate openly and shape solutions around your needs.', icon: Handshake },
   { title: 'Future-Ready Technology', text: 'Scalable, maintainable solutions designed to grow with your business.', icon: Gem },

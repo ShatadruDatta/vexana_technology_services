@@ -6,6 +6,7 @@ import Logo from './Logo'
 import Button from './Button'
 import { navItems, type NavItem } from '@/data/navigation'
 import { useActiveSection } from '@/hooks/useActiveSection'
+import { siteConfig } from '@/config/siteConfig'
 import { cn } from '@/lib/cn'
 
 const hashIds = navItems.flatMap((n) => (n.hash ? [n.hash] : []))
@@ -44,7 +45,7 @@ export default function Navbar() {
   return (
     <header className={cn('fixed inset-x-0 top-0 z-50 transition-colors duration-300', open ? 'border-b border-white/10 bg-navy-950' : scrolled ? 'border-b border-white/10 bg-navy-950/95 backdrop-blur-xl' : 'bg-transparent')}>
       <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between lg:h-20">
-        <Link to="/" aria-label="VEXANA home"><Logo /></Link>
+        <Link to="/" aria-label={`${siteConfig.legalName}, home`} className="shrink-0"><Logo /></Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
           {navItems.map((n) => (
