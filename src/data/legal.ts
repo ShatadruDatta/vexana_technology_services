@@ -11,7 +11,7 @@ export const privacySections: LegalSection[] = [
     '[CONFIRM: add the registered business name, jurisdiction and any applicable data protection laws, for example GDPR, UK GDPR, the Indian DPDP Act or CCPA.]' ] },
   { id: 'information-collection', title: 'Information Collection', paragraphs: [
     '[CONFIRM AND LIST the categories of personal information the business actually collects. Do not list categories that are not collected.]',
-    'Technical note for review: in its current form, the website contact form prepares an email in the visitor\'s own email application. The website itself does not store form submissions. [CONFIRM whether an external form service is configured. If so, name it and describe what it receives.]' ] },
+    'When you submit the contact form, the details you enter (name, email address, contact number, company name if provided, service of interest, subject and message) are sent to us through Web3Forms, a third-party form delivery service. The website itself does not store form submissions. [REVIEW and confirm.]' ] },
   { id: 'information-usage', title: 'Information Usage', paragraphs: [
     '[DESCRIBE the purposes for which information is used, such as responding to enquiries. List only purposes that apply.]',
     '[CONFIRM the legal basis for each purpose where required by applicable law.]' ] },
@@ -20,7 +20,8 @@ export const privacySections: LegalSection[] = [
   { id: 'data-protection', title: 'Data Protection', paragraphs: [
     '[DESCRIBE the technical and organisational measures actually in place to protect information, and the retention period for each category of information.]' ] },
   { id: 'third-party-services', title: 'Third-Party Services', paragraphs: [
-    '[LIST any third-party services that process visitor information, such as hosting, analytics, form handling or email providers, and link to their privacy policies. State "None" if none apply.]',
+    'Contact form submissions are processed by Web3Forms (web3forms.com), which delivers them to our business email inbox.',
+    '[LIST any other third-party services that process visitor information, such as hosting, fonts, analytics or email providers, and link to the privacy policy of each service, including Web3Forms.]',
     'For review: this website loads fonts from Google Fonts. [CONFIRM whether to keep this, self-host the fonts, or disclose it here.]' ] },
   { id: 'external-links', title: 'External Links', paragraphs: [
     'This website may contain links to external websites. We are not responsible for the privacy practices or content of those sites, and we encourage you to review their policies. [CONFIRM]' ] },

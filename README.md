@@ -36,10 +36,13 @@ Edit **`src/config/siteConfig.ts`**:
 | Field | Status |
 | --- | --- |
 | `siteUrl` | Placeholder `https://www.example.com`. Set the official domain (used for canonicals, sitemap, robots, social tags) |
-| `contact.email` | Set (`info@vexanatechnologies.com`). Contact form (mailto), contact section and footer use it |
+| `contact.email` | Set (`info@vexanatechnologies.com`). Contact section and footer use it. Form messages go to the inbox linked to the Web3Forms key |
 | `contact.phones`, `contact.address`, `contact.postalAddress` | Set. Shown in the contact section and footer, and used in structured data |
-| `contact.formEndpoint` | Optional. Set a Formspree-style URL to send form submissions instead of opening the visitor's email app |
+| `contact.formEndpoint` | Set (Web3Forms). Needs `VITE_WEB3FORMS_ACCESS_KEY` (see below). Without the key, the form opens the visitor's email app instead |
 | `social.*` | Empty (links appear only when set) |
+
+The Web3Forms access key is not stored in the repository. Copy `.env.example` to `.env.local` and add the key for local use, and set
+`VITE_WEB3FORMS_ACCESS_KEY` in your host's build settings before deploying. Change the receiving inbox or allowed domain at app.web3forms.com.
 
 Other editable content: `src/data/` (services, home sections, navigation, company text, SEO metadata, legal text).
 

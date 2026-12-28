@@ -1,12 +1,13 @@
-import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
+import { useCallback, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react'
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from 'lucide-react'
 import Button from './Button'
+import Toast from './Toast'
 import { siteConfig } from '@/config/siteConfig'
 import { serviceFormOptions } from '@/data/services'
-import { buildMailto, emptyContact, submitToEndpoint, validateContact, validateField, type ContactErrors, type ContactValues } from '@/lib/contact'
+import { buildMailto, emptyContact, formServiceEnabled, submitToEndpoint, validateContact, validateField, type ContactErrors, type ContactValues } from '@/lib/contact'
 import { cn } from '@/lib/cn'
 
-type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'mailto' } | { kind: 'sent' } | { kind: 'error' }
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'mailto' } | { kind: 'error' }
 
 const control = 'block w-full rounded-lg border bg-white px-4 py-3 text-base text-ink placeholder:text-ink/55 transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30'
 
@@ -28,7 +29,9 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({})
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
   const formRef = useRef<HTMLFormElement>(null)
-  const useEndpoint = Boolean(siteConfig.contact.formEndpoint)
+  const [toastOpen, setToastOpen] = useState(false)
+  const closeToast = useCallback(() => setToastOpen(false), [])
+  const botcheckRef = useRef<HTMLInputElement>(null)
 
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const id = e.target.name as keyof ContactValues
@@ -53,9 +56,10 @@ export default function ContactForm() {
     const first = Object.keys(found)[0]
     if (first) { setStatus({ kind: 'idle' }); formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus(); return }
 
-    if (useEndpoint) {
+    if (formServiceEnabled) {
       setStatus({ kind: 'sending' })
-      try { await submitToEndpoint(values); setStatus({ kind: 'sent' }); setValues(emptyContact) }
+      setToastOpen(false)
+      try { await submitToEndpoint(values, botcheckRef.current?.checked ?? false); setStatus({ kind: 'idle' }); setValues(emptyContact); setToastOpen(true) }
       catch { setStatus({ kind: 'error' }) }
     } else {
       setStatus({ kind: 'mailto' })
@@ -67,11 +71,15 @@ export default function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-2xl border border-ink/10 bg-white p-6 shadow-sm sm:p-8">
+      {/* Spam trap: hidden from people and assistive technology, but bots tend to tick it. */}
+      <input ref={botcheckRef} type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" />
       <div className="grid gap-5 sm:grid-cols-2">
         <Field id="name" label="Full Name" required error={errors.name}><input {...props('name')} type="text" autoComplete="name" autoCapitalize="words" placeholder="Jane Doe" /></Field>
-        <Field id="email" label="Business Email" required error={errors.email}><input {...props('email')} type="email" autoComplete="email" placeholder="jane@company.com" /></Field>
+        <Field id="email" label="Email Id" required error={errors.email}><input {...props('email')} type="email" autoComplete="email" placeholder="jane@company.com" /></Field>
+        {/* Follows the email in reading and tab order, and sits directly below it at every screen size. */}
+        <Field id="phone" label="Contact Number" required error={errors.phone} className="sm:col-start-2 sm:row-start-2"><input {...props('phone')} type="tel" autoComplete="tel" placeholder="+91 98765 43210" /></Field>
         <Field id="company" label="Company Name" error={errors.company}><input {...props('company')} type="text" autoComplete="organization" placeholder="Your company" /></Field>
-        <Field id="service" label="Service Interested In" required error={errors.service}>
+        <Field id="service" label="Service Interested In" required error={errors.service} className="sm:col-span-2">
           <div className="relative">
             <select {...props('service')} className={cn(props('service').className, 'appearance-none text-ellipsis pr-10')}>
               <option value="">Select a service…</option>
@@ -89,7 +97,7 @@ export default function ContactForm() {
           {status.kind === 'sending' ? <><Loader2 className="size-4 animate-spin" aria-hidden="true" />Sending…</> : <><Send className="size-4" aria-hidden="true" />Send Message</>}
         </Button>
         <p className="text-sm text-muted-dark">
-          {useEndpoint ? 'Your message is sent securely to our team.' : 'This opens your email app with the message pre-filled, ready to send.'}
+          {formServiceEnabled ? 'Your message will be delivered to our team.' : 'This opens your email app with the message pre-filled, ready to send.'}
         </p>
       </div>
 
@@ -101,7 +109,6 @@ export default function ContactForm() {
             <span>Your email app should now be open with your message. Nothing is sent until you press send there. If nothing opened, email us directly at <a className="font-semibold underline" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.</span>
           </p>
         )}
-        {status.kind === 'sent' && <p className="flex gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-sm text-emerald-900"><CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden="true" />Thank you. Your message has been sent and we will be in touch soon.</p>}
         {status.kind === 'error' && (
           <p role="alert" className="flex gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
             <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
@@ -109,6 +116,8 @@ export default function ContactForm() {
           </p>
         )}
       </div>
+
+      <Toast open={toastOpen} onClose={closeToast} message="Thank you for your message, our team will reach out to you shortly." />
     </form>
   )
 }

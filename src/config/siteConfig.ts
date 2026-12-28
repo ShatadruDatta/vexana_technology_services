@@ -13,7 +13,7 @@ export const siteConfig = {
   defaultDescription:
     'VEXANA Technologies and Consulting Services empowers businesses through project management, artificial intelligence, software development and digital transformation.',
   contact: {
-    /** Official business email. The contact form (mailto) sends here. */
+    /** Official business email, shown on the site. Form messages go to the inbox linked to the Web3Forms key below. */
     email: 'info@vexanatechnologies.com',
     /** Each number is shown as its own tap-to-call link. Leave the list empty to hide. */
     phones: ['+91-6290970530', '+91-9748836628'],
@@ -26,8 +26,8 @@ export const siteConfig = {
       postalCode: '700079',
       addressCountry: 'IN',
     },
-    /** Optional external form endpoint (e.g. Formspree). If set, it is used instead of mailto. */
-    formEndpoint: '',
+    /** Form service that delivers contact messages. Its access key comes from VITE_WEB3FORMS_ACCESS_KEY (see .env.example). Without either, the form opens the visitor's email app. */
+    formEndpoint: 'https://api.web3forms.com/submit',
   },
   /** TODO: add official URLs. Empty entries are not rendered. */
   social: { linkedin: '', facebook: '', instagram: '', youtube: '' },
