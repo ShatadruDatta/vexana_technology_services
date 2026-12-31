@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from 'lucide-re
 import Button from './Button'
 import Toast from './Toast'
 import { siteConfig } from '@/config/siteConfig'
+import { budgetOptions, timelineOptions } from '@/data/contactOptions'
 import { serviceFormOptions } from '@/data/services'
 import { buildMailto, emptyContact, formServiceEnabled, submitToEndpoint, validateContact, validateField, type ContactErrors, type ContactValues } from '@/lib/contact'
 import { cn } from '@/lib/cn'
@@ -49,6 +50,16 @@ export default function ContactForm() {
     className: cn(control, errors[id] ? 'border-red-500' : 'border-ink/15'),
   })
 
+  const select = (id: keyof ContactValues, placeholder: string, options: string[]) => (
+    <div className="relative">
+      <select {...props(id)} className={cn(props(id).className, 'appearance-none text-ellipsis pr-10')}>
+        <option value="">{placeholder}</option>
+        {options.map((o) => <option key={o} value={o}>{o}</option>)}
+      </select>
+      <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-muted-dark" aria-hidden="true" />
+    </div>
+  )
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     const found = validateContact(values)
@@ -78,23 +89,19 @@ export default function ContactForm() {
         <Field id="email" label="Email Id" required error={errors.email}><input {...props('email')} type="email" autoComplete="email" placeholder="jane@company.com" /></Field>
         {/* Follows the email in reading and tab order, and sits directly below it at every screen size. */}
         <Field id="phone" label="Contact Number" required error={errors.phone} className="sm:col-start-2 sm:row-start-2"><input {...props('phone')} type="tel" autoComplete="tel" placeholder="+91 98765 43210" /></Field>
-        <Field id="company" label="Company Name" error={errors.company}><input {...props('company')} type="text" autoComplete="organization" placeholder="Your company" /></Field>
+        <Field id="company" label="Company / Organisation" error={errors.company}><input {...props('company')} type="text" autoComplete="organization" placeholder="Your company or organisation" /></Field>
         <Field id="service" label="Service Interested In" required error={errors.service} className="sm:col-span-2">
-          <div className="relative">
-            <select {...props('service')} className={cn(props('service').className, 'appearance-none text-ellipsis pr-10')}>
-              <option value="">Select a service…</option>
-              {serviceFormOptions.map((o) => <option key={o} value={o}>{o}</option>)}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-5 -translate-y-1/2 text-muted-dark" aria-hidden="true" />
-          </div>
+          {select('service', 'Select a service…', serviceFormOptions)}
         </Field>
+        <Field id="budget" label="Estimated Budget" error={errors.budget}>{select('budget', 'Select range', budgetOptions)}</Field>
+        <Field id="timeline" label="Expected Timeline" error={errors.timeline}>{select('timeline', 'Select timeline', timelineOptions)}</Field>
         <Field id="subject" label="Subject" required error={errors.subject} className="sm:col-span-2"><input {...props('subject')} type="text" placeholder="How can we help?" /></Field>
-        <Field id="message" label="Message" required error={errors.message} className="sm:col-span-2"><textarea {...props('message')} rows={5} placeholder="Tell us about your project or challenge." /></Field>
+        <Field id="message" label="Project Description" required error={errors.message} className="sm:col-span-2"><textarea {...props('message')} rows={5} placeholder="Tell us about your project or challenge." /></Field>
       </div>
 
       <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
         <Button type="submit" disabled={status.kind === 'sending'} className="w-full shrink-0 sm:w-auto">
-          {status.kind === 'sending' ? <><Loader2 className="size-4 animate-spin" aria-hidden="true" />Sending…</> : <><Send className="size-4" aria-hidden="true" />Send Message</>}
+          {status.kind === 'sending' ? <><Loader2 className="size-4 animate-spin" aria-hidden="true" />Sending…</> : <><Send className="size-4" aria-hidden="true" />Submit Quotation Request</>}
         </Button>
         <p className="text-sm text-muted-dark">
           {formServiceEnabled ? 'Your message will be delivered to our team.' : 'This opens your email app with the message pre-filled, ready to send.'}
@@ -112,7 +119,7 @@ export default function ContactForm() {
         {status.kind === 'error' && (
           <p role="alert" className="flex gap-2 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-800">
             <AlertCircle className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            <span>Sorry, your message could not be sent. Please try again, or email us at <a className="font-semibold underline" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.</span>
+            <span>Sorry, your request could not be sent. Please try again, or email us at <a className="font-semibold underline" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>.</span>
           </p>
         )}
       </div>

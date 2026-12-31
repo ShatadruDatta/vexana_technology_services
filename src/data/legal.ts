@@ -11,7 +11,7 @@ export const privacySections: LegalSection[] = [
     '[CONFIRM: add the registered business name, jurisdiction and any applicable data protection laws, for example GDPR, UK GDPR, the Indian DPDP Act or CCPA.]' ] },
   { id: 'information-collection', title: 'Information Collection', paragraphs: [
     '[CONFIRM AND LIST the categories of personal information the business actually collects. Do not list categories that are not collected.]',
-    'When you submit the contact form, the details you enter (name, email address, contact number, company name if provided, service of interest, subject and message) are sent to us through Web3Forms, a third-party form delivery service. The website itself does not store form submissions. [REVIEW and confirm.]' ] },
+    'When you submit the contact form, the details you enter (name, email address, contact number, company or organisation, service of interest, estimated budget, expected timeline, subject and project description) are sent to us through Web3Forms, a third-party form delivery service. The website itself does not store form submissions. [REVIEW and confirm.]' ] },
   { id: 'information-usage', title: 'Information Usage', paragraphs: [
     '[DESCRIBE the purposes for which information is used, such as responding to enquiries. List only purposes that apply.]',
     '[CONFIRM the legal basis for each purpose where required by applicable law.]' ] },

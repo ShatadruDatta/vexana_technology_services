@@ -1,12 +1,12 @@
 import { siteConfig } from '@/config/siteConfig'
 
-export interface ContactValues { name: string; email: string; phone: string; company: string; service: string; subject: string; message: string }
+export interface ContactValues { name: string; email: string; phone: string; company: string; service: string; budget: string; timeline: string; subject: string; message: string }
 export type ContactErrors = Partial<Record<keyof ContactValues, string>>
 
 /** tel: link for a displayed number such as "+91-6290970530". */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
 
-export const emptyContact: ContactValues = { name: '', email: '', phone: '', company: '', service: '', subject: '', message: '' }
+export const emptyContact: ContactValues = { name: '', email: '', phone: '', company: '', service: '', budget: '', timeline: '', subject: '', message: '' }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -21,7 +21,7 @@ export function validateField(field: keyof ContactValues, value: string): string
     case 'phone': return v ? (isPhone(v) ? undefined : 'Please enter a valid contact number, e.g. +91 98765 43210.') : 'Contact number is required.'
     case 'service': return v ? undefined : 'Please select a service.'
     case 'subject': return v ? undefined : 'Subject is required.'
-    case 'message': return v ? (v.length < 10 ? 'Please add a little more detail (at least 10 characters).' : undefined) : 'Message is required.'
+    case 'message': return v ? (v.length < 10 ? 'Please add a little more detail (at least 10 characters).' : undefined) : 'Project description is required.'
     default: return undefined
   }
 }
@@ -36,7 +36,7 @@ export function validateContact(values: ContactValues): ContactErrors {
 }
 
 const bodyText = (v: ContactValues) =>
-  `Name: ${v.name.trim()}\nEmail: ${v.email.trim()}\nContact number: ${v.phone.trim()}\nCompany: ${v.company.trim() || '-'}\nService interested in: ${v.service}\n\n${v.message.trim()}`
+  `Name: ${v.name.trim()}\nEmail: ${v.email.trim()}\nContact number: ${v.phone.trim()}\nCompany / Organisation: ${v.company.trim() || '-'}\nService interested in: ${v.service}\nEstimated budget: ${v.budget || '-'}\nExpected timeline: ${v.timeline || '-'}\n\nProject description:\n${v.message.trim()}`
 
 const enquirySubject = (v: ContactValues) => `[Website Enquiry] ${v.subject.trim()}`
 
@@ -65,7 +65,9 @@ export async function submitToEndpoint(v: ContactValues, botcheck: boolean): Pro
   data.append('contact_number', v.phone.trim())
   data.append('company', v.company.trim() || '-')
   data.append('service', v.service)
-  data.append('message', v.message.trim())
+  data.append('estimated_budget', v.budget || '-')
+  data.append('expected_timeline', v.timeline || '-')
+  data.append('project_description', v.message.trim())
   if (botcheck) data.append('botcheck', 'on')
 
   const res = await fetch(siteConfig.contact.formEndpoint, { method: 'POST', body: data, signal: AbortSignal.timeout(20_000) })
