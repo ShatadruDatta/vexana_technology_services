@@ -19,6 +19,10 @@ export const pageMeta: Record<string, PageMeta> = {
     title: `Services | PMO, AI, Web, Mobile, Marketing & SEO | ${brand}`,
     description: 'Explore VEXANA services: project management and PMO, learning and development, AI and generative AI, web and mobile development, digital marketing, SEO and B2B research.',
   },
+  '/technologies': {
+    title: `Technologies | Web, Mobile, AI & Backend | ${brand}`,
+    description: 'The technologies VEXANA builds with: frontend, backend, mobile, AI and automation, CMS and e-commerce, databases, cloud and integrations.',
+  },
   '/privacy-policy': {
     title: `Privacy Policy | ${brand}`,
     description: 'Privacy Policy for the VEXANA Technologies and Consulting Services website.',

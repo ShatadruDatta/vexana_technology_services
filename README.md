@@ -44,7 +44,7 @@ Edit **`src/config/siteConfig.ts`**:
 The Web3Forms access key is not stored in the repository. Copy `.env.example` to `.env.local` and add the key for local use, and set
 `VITE_WEB3FORMS_ACCESS_KEY` in your host's build settings before deploying. Change the receiving inbox or allowed domain at app.web3forms.com.
 
-Other editable content: `src/data/` (services, home sections, navigation, company text, SEO metadata, legal text).
+Other editable content: `src/data/` (services, technologies, home sections, navigation, company text, SEO metadata, legal text).
 
 ## Before launch checklist
 
@@ -62,8 +62,8 @@ scripts/           postbuild.ts (SEO pages, sitemap, robots)
 src/
   components/      Navbar, Footer, Logo, Button, ContactForm, Seo, ...
   sections/        Homepage sections
-  pages/           Home, About, Services, PrivacyPolicy, TermsConditions, NotFound
-  data/            Static content (services, home, legal, seo, navigation, company)
+  pages/           Home, About, Services, Technologies, PrivacyPolicy, TermsConditions, NotFound
+  data/            Static content (services, technologies, techLogos, home, legal, seo, navigation, company)
   config/          siteConfig.ts
   lib/ hooks/      helpers
   styles/          globals.css (design tokens)

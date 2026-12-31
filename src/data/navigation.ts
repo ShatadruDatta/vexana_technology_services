@@ -4,6 +4,7 @@ export const navItems: NavItem[] = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
+  { label: 'Technologies', to: '/technologies' },
   { label: 'Expertise', to: '/', hash: 'expertise' },
   { label: 'Contact Us', to: '/', hash: 'contact' },
 ]

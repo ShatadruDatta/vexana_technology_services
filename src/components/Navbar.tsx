@@ -47,13 +47,13 @@ export default function Navbar() {
       <nav aria-label="Primary" className="container-x flex h-16 items-center justify-between lg:h-20">
         <Link to="/" aria-label={`${siteConfig.legalName}, home`} className="shrink-0"><Logo /></Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center lg:flex xl:gap-1">
           {navItems.map((n) => (
             <li key={n.label}>
               <Link to={toLink(n)} aria-current={isActive(n) ? 'page' : undefined}
-                className={cn('relative rounded-full px-4 py-2 font-display text-sm font-medium transition-colors', isActive(n) ? 'text-white' : 'text-muted hover:text-white')}>
+                className={cn('relative rounded-full px-3 py-2 font-display text-sm font-medium transition-colors xl:px-4', isActive(n) ? 'text-white' : 'text-muted hover:text-white')}>
                 {n.label}
-                <span aria-hidden="true" className={cn('absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-to-r from-brand to-accent transition-transform duration-300', isActive(n) ? 'scale-x-100' : 'scale-x-0')} />
+                <span aria-hidden="true" className={cn('absolute inset-x-3 -bottom-0.5 h-0.5 origin-left rounded-full bg-gradient-to-r from-brand to-accent transition-transform duration-300 xl:inset-x-4', isActive(n) ? 'scale-x-100' : 'scale-x-0')} />
               </Link>
             </li>
           ))}
